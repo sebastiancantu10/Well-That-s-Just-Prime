@@ -5,6 +5,22 @@
 
 #include "../src/prime.hpp"
 
-TEST_CASE( "#prime" ) {
-    REQUIRE( prime() == "You can delete this function and replace it with your own!" );
+TEST_CASE("Prime Factorization Tests") {
+
+    Factorizer f;
+
+    SECTION("Edge cases") {
+        REQUIRE(f.prime_factorize(0).empty());
+        REQUIRE(f.prime_factorize(1).empty());
+    }
+
+    SECTION("Prime numbers") {
+        REQUIRE(f.prime_factorize(19) == std::vector<int>{19});
+        REQUIRE(f.prime_factorize(17) == std::vector<int>{17});
+    }
+
+    SECTION("Composite numbers") {
+        REQUIRE(f.prime_factorize(16) == std::vector<int>{2,2,2,2});
+        REQUIRE(f.prime_factorize(10) == std::vector<int>{2,5});
+    }
 }
